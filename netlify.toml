@@ -1,0 +1,6 @@
+[build]
+  command = "node scripts/netlify-build.js"
+  publish = "public"
+
+# Les variables GMAIL_USER et GMAIL_APP_PASSWORD se règlent dans :
+# Netlify > Site settings > Environment variables

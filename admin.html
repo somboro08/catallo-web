@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catalo — Tableau de bord Admin</title>
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="referrer" content="no-referrer">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Public+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --font-display: 'Inter', sans-serif;
+            --font-hand: 'Caveat', cursive;
+            --green: #17402E;
+            --chalk: #F6EDD4;
+            --gold: #F7D06A;
+            --line: #D8C89C;
+            --admin-bg: #EEF2F7;
+            --admin-panel: #FFFFFF;
+            --admin-ink: #0F172A;
+            --admin-muted: #64748B;
+            --admin-green: #2563EB;
+            --admin-gold: #FBBF24;
+            --admin-red: #DC2626;
+        }
+        .stamp {
+            display: inline-block;
+            border: 1px solid currentColor;
+            border-radius: 7px;
+            padding: 3px 10px;
+            font-family: var(--font-display);
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            white-space: nowrap;
+        }
+        .stamp-green { color: #059669; background: #ECFDF5; border-color: #A7F3D0; }
+        body { background: var(--admin-bg); color: var(--admin-ink); font-family: 'Inter', system-ui, sans-serif; }
+        body::before { display: none; }
+
+        .admin-top {
+            max-width: 1240px; margin: 0 auto; padding: 20px 24px 10px;
+            display: flex; align-items: center; justify-content: space-between; gap: 18px; flex-wrap: wrap;
+        }
+        .admin-top h1 {
+            font-family: var(--font-display); font-size: 30px; letter-spacing: 2px;
+            color: #F8E3B0; text-transform: uppercase; margin: 0;
+        }
+        .admin-top h1 em { font-family: var(--font-hand); text-transform: none; color: var(--admin-gold); font-size: 34px; font-style: normal; }
+        .admin-live {
+            font-family: var(--font-display); font-size: 11px; letter-spacing: 2px;
+            color: #B9CBB2; border: 1.5px dashed rgba(246,237,212,.4); border-radius: 30px; padding: 5px 14px;
+        }
+        .admin-live.on { color: #8CFF9E; }
+
+        .admin-wrap { max-width: 1240px; margin: 0 auto; padding: 10px 24px 80px; }
+
+        /* cartes stats */
+        .stat-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 16px; margin-bottom: 26px; }
+        .stat-tile {
+            background: var(--admin-panel); border: 2px solid var(--admin-ink); border-radius: 14px;
+            box-shadow: 4px 5px 0 rgba(0,0,0,.35); padding: 13px 15px; position: relative;
+        }
+        .stat-tile b { display: block; font-family: var(--font-display); font-size: 26px; letter-spacing: 1px; line-height: 1.1; }
+        .stat-tile i { font-style: normal; font-size: 11.5px; font-weight: 700; color: var(--admin-muted); letter-spacing: .5px; }
+        .stat-tile .stamp { position: absolute; top: -10px; right: 8px; font-size: 9px; padding: 2px 8px; transform: rotate(8deg); }
+
+        .panel {
+            background: var(--admin-panel); border: 2px solid var(--admin-ink); border-radius: 14px;
+            box-shadow: 4px 5px 0 rgba(0,0,0,.25); margin-bottom: 26px; overflow: hidden;
+        }
+        .panel-head {
+            display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+            background: var(--admin-green); color: #FFFFFF; padding: 10px 18px;
+            border-bottom: 2px solid var(--admin-ink);
+        }
+        .panel-head .admin-live { color: #DBEAFE; border-color: rgba(255,255,255,.3); }
+        .panel-head .admin-live.on { color: #BEF264; }
+        .panel-head h2 { font-family: var(--font-display); font-size: 15px; letter-spacing: 2px; text-transform: uppercase; margin: 0; }
+        .panel-body { padding: 18px; }
+
+        .empty-state { text-align: center; padding: 34px 16px; color: var(--admin-muted); font-weight: 600; }
+        .empty-state b { display: block; font-family: var(--font-display); font-size: 19px; color: var(--admin-ink); letter-spacing: 1px; margin-bottom: 4px; }
+
+        /* graphique barres 14 jours */
+        .chart { display: flex; align-items: flex-end; gap: 7px; height: 150px; padding: 6px 4px 0; }
+        .chart .bar { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 5px; height: 100%; justify-content: flex-end; }
+        .chart .bar .fill {
+            width: 100%; border-radius: 5px 5px 2px 2px; background: var(--admin-green);
+            border: 1.5px solid var(--admin-ink); min-height: 4px;
+            box-shadow: 2px 2px 0 rgba(36,27,15,.25); transition: height .5s ease;
+        }
+        .chart .bar.today .fill { background: var(--admin-gold); }
+        .chart .bar small { font-size: 9px; font-weight: 700; color: var(--admin-muted); letter-spacing: .5px; }
+        .chart-nums { display: flex; justify-content: space-between; margin-top: 8px; color: var(--admin-muted); font-size: 11px; font-weight: 700; }
+
+        /* tableaux */
+        .tbl-scroll { overflow-x: auto; }
+        table.admin-tbl { width: 100%; border-collapse: collapse; font-size: 13.5px; min-width: 640px; }
+        .admin-tbl th {
+            text-align: left; font-family: var(--font-display); font-size: 11px; letter-spacing: 1.5px;
+            text-transform: uppercase; color: var(--admin-muted); padding: 8px 12px;
+            border-bottom: 2px dashed var(--line); background: rgba(241, 245, 249, .8);
+        }
+        .admin-tbl td { padding: 9px 12px; border-bottom: 1px dotted #D8C89C; vertical-align: middle; }
+        .admin-tbl tr:hover td { background: rgba(233,185,45,.10); }
+        .admin-tbl .strong { font-weight: 800; }
+        .admin-tbl .dim { color: var(--admin-muted); font-size: 12px; }
+        .role-chip {
+            display: inline-block; font-size: 10.5px; font-weight: 800; letter-spacing: .6px;
+            border: 1.5px solid var(--admin-ink); border-radius: 30px; padding: 2px 10px; background: #FFF6E3;
+        }
+        .role-chip.v { color: var(--admin-green); border-color: var(--admin-green); background: #E4F0E4; }
+        .role-chip.a { color: #2F5E9B; border-color: #2F5E9B; background: #E3ECF8; }
+        .role-chip.l { color: #A3701B; border-color: #A3701B; background: #FDF2CE; }
+        .tag { font-size: 10px; font-weight: 800; border-radius: 4px; padding: 2px 7px; letter-spacing: .8px; }
+        .tag.new { background: var(--admin-gold); color: #3A2A00; }
+        .tag.ok { background: #D7EFC8; color: #1F5C41; }
+
+        .toolbar { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; padding: 0 0 14px; }
+        .toolbar input[type="search"] {
+            flex: 1; min-width: 220px; padding: 10px 14px; font-size: 13.5px;
+            border: 2px solid var(--admin-ink); border-radius: 9px; background: #FFFDF6; outline: none;
+        }
+        .toolbar input[type="search"]:focus { box-shadow: 3px 3px 0 var(--admin-green); }
+        .mini-btn {
+            font-family: var(--font-display); font-size: 11px; letter-spacing: 1px; text-transform: uppercase;
+            border: 2px solid var(--admin-ink); border-radius: 9px; padding: 8px 14px; cursor: pointer;
+            background: var(--admin-panel); color: var(--admin-ink); box-shadow: 2px 2px 0 rgba(36,27,15,.25);
+        }
+        .mini-btn:hover { transform: translate(1px,1px); box-shadow: 1px 1px 0 rgba(36,27,15,.3); }
+        .mini-btn.danger { background: #F9E2DE; color: var(--admin-red, #C4402E); border-color: var(--admin-red); }
+        .mini-btn.export { background: var(--admin-green); color: #F8E3B0; border-color: var(--admin-ink); }
+
+        .ev-chips { display: flex; flex-wrap: wrap; gap: 9px; }
+        .ev-chip {
+            border: 2px solid var(--admin-ink); border-radius: 10px; padding: 8px 12px; font-size: 12px; font-weight: 700;
+            background: #FFFDF6; box-shadow: 2px 2px 0 rgba(36,27,15,.2); min-width: 118px;
+        }
+        .ev-chip b { display: block; font-family: var(--font-display); font-size: 21px; letter-spacing: 1px; }
+        .ev-chip small { color: var(--admin-muted); text-transform: uppercase; letter-spacing: .8px; font-size: 9.5px; }
+
+        .live-feed { max-height: 380px; overflow-y: auto; }
+        .feed-row {
+            display: flex; gap: 12px; align-items: baseline; padding: 8px 4px;
+            border-bottom: 1px dotted #D8C95C; font-size: 13px;
+        }
+        .feed-time { font-family: 'ui-monospace', Menlo, monospace; font-size: 11px; color: var(--admin-muted); white-space: nowrap; }
+        .feed-type {
+            font-family: var(--font-display); font-size: 11px; letter-spacing: 1px; text-transform: uppercase;
+            color: var(--admin-green); min-width: 110px;
+        }
+        .feed-meta { color: var(--admin-muted); font-size: 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .feed-ts { margin-left: auto; font-size: 10.5px; color: var(--admin-muted); white-space: nowrap; }
+
+        .warn-board {
+            background: var(--green); color: var(--chalk); border: 3px dashed #F6EDD4;
+            border-radius: 14px; padding: 22px; margin: 18px 0; font-size: 14px;
+        }
+        .warn-board h3 { font-family: var(--font-hand); font-size: 26px; color: var(--gold, #F7D06A); }
+        .warn-board code { background: rgba(255,255,255,.12); border: 1px dashed rgba(246,237,212,.5); border-radius: 6px; padding: 1px 7px; }
+
+        @media (max-width: 1000px) { .stat-grid { grid-template-columns: repeat(3, 1fr); } }
+        @media (max-width: 560px) { .stat-grid { grid-template-columns: repeat(2, 1fr); } }
+    </style>
+</head>
+<body>
+
+    <header class="admin-top">
+        <h1>Comptoir admin <em>Catalo</em></h1>
+        <span class="admin-live" id="liveBadge">… CONNEXION FIRESTORE</span>
+    </header>
+
+    <div class="admin-wrap">
+
+        <div id="fbWarning" class="warn-board" style="display:none">
+            <h3>⛔ Aucune donnée Firebase</h3>
+            <p>Impossible de se connecter à Firestore. Vérifiez que :</p>
+            <ul style="margin:8px 0 0 20px">
+                <li>le fichier <code>script.js</code> contient bien votre <code>firebaseConfig</code> réel (ex : la landing l'utilise déjà),</li>
+                <li>le projet Firebase a une <strong>Firestore Database</strong> activée en mode Test,</li>
+                <li>vous servez cette page via le serveur Node (http://localhost:3000/admin).</li>
+            </ul>
+        </div>
+
+        <!-- Statistiques principales -->
+        <section class="stat-grid">
+            <div class="stat-tile"><span class="stamp stamp-green">LIVE</span><b id="stInscrits">0</b><i>inscrits VIP</i></div>
+            <div class="stat-tile"><b id="stVisites">0</b><i>visites (pages vues)</i></div>
+            <div class="stat-tile"><b id="stVisiteurs">0</b><i>visiteurs uniques</i></div>
+            <div class="stat-tile"><b id="stSessions24h">0</b><i>visites / 24h</i></div>
+            <div class="stat-tile"><b id="stConversion">0 %</b><i>taux de contact*</i></div>
+            <div class="stat-tile"><b id="stDuree">—</b><i>durée moyenne / session</i></div>
+        </section>
+
+        <!-- Graphique 14 jours -->
+        <section class="panel">
+            <div class="panel-head"><h2>Visites — 14 derniers jours</h2><span class="admin-live on" id="chartLive">LIVE</span></div>
+            <div class="panel-body">
+                <div class="chart" id="chartDays"></div>
+            </div>
+        </section>
+
+        <!-- Inscrits VIP -->
+        <section class="panel">
+            <div class="panel-head"><h2>Inscrits à la liste VIP (waitlist)</h2>
+                <div style="display:flex;gap:8px">
+                    <button class="mini-btn export" id="btnExport">Exporter CSV</button>
+                    <button class="mini-btn" id="btnRefresh">Recharger</button>
+                </div>
+            </div>
+            <div class="panel-body">
+                <div class="toolbar">
+                    <input type="search" id="searchInput" placeholder="🔍 Rechercher par nom, email, téléphone, pass…">
+                </div>
+                <div class="tbl-scroll">
+                    <table class="admin-tbl">
+                        <thead>
+                            <tr><th>Nom</th><th>Email</th><th>WhatsApp</th><th>Rôle</th><th>Pass</th><th>Inscription</th><th></th></tr>
+                        </thead>
+                        <tbody id="waitlistRows"></tbody>
+                    </table>
+                </div>
+                <div class="empty-state" id="waitlistEmpty" style="display:none">
+                    <b>Aucune inscription</b> dès qu'un visiteur valide le formulaire VIP, il apparaît ici en temps réel.
+                </div>
+            </div>
+        </section>
+
+        <!-- Visites & interactions -->
+        <section class="panel">
+            <div class="panel-head"><h2>Interactions mesurées sur la landing</h2><span class="admin-live on">AUTO</span></div>
+            <div class="panel-body">
+                <div class="ev-chips" id="eventChips"></div>
+                <p style="font-size:11.5px;color:var(--admin-muted);margin-top:12px">* taux de contact = inscrits / visiteurs uniques · CTA = clics sur les boutons d'inscription · les événements sont remontés depuis la collection Firestore <code>visits</code>.</p>
+            </div>
+            <div class="panel-head" style="border-top:2px solid var(--admin-ink),border-radius:0"><h2>Activité récente</h2></div>
+            <div class="panel-body">
+                <div class="live-feed" id="liveFeed"></div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Firebase (mêmes identifiants que la landing) -->
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
+    <script>
+        /* Identifiants cliquables de la landing — les garder synchronisés avec script.js */
+        var firebaseConfig = {
+            apiKey: "AIzaSyA_WUa72oqTZ7qTpvkb8GJB-OC_WbeOHUU",
+            authDomain: "catalo-f1f99.firebaseapp.com",
+            projectId: "catalo-f1f99",
+            storageBucket: "catalo-f1f99.firebasestorage.app",
+            messagingSenderId: "747069339937",
+            appId: "1:747069339937:web:fe6355d05f2720beafa660",
+            measurementId: "G-X68HVHCPBT"
+        };
+
+        var db = null;
+        try {
+            if (!firebase.apps.length) firebase.initializeApp(firebaseConfig);
+            db = firebase.firestore();
+        } catch (e) { console.error(e); }
+
+        var liveBadge = document.getElementById('liveBadge');
+        var fbWarning = document.getElementById('fbWarning');
+
+        function fmtTime(ms) {
+            if (!ms) return '—';
+            return new Date(ms).toLocaleString('fr-FR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
+        }
+        var fmt = fmtTime;
+
+        function esc(s) {
+            return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+                return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+            });
+        }
+
+        var inscrits = [];
+        var events = [];
+
+        // ---------- compteurs & calculs ----------
+        function refreshStats() {
+            var now = Date.now();
+            document.getElementById('stInscrits').textContent = inscrits.length;
+            document.getElementById('stVisites').textContent = events.filter(e => e.type === 'page_view').length;
+            var uniqueVisitors = new Set(events.filter(e => e.type === 'page_view').map(e => e.visitorId)).size;
+            document.getElementById('stVisiteurs').textContent = uniqueVisitors;
+            document.getElementById('stSessions24h').textContent = events.filter(e => e.type === 'page_view' && now - (e.at || 0) < 86400000).length;
+            var conv = uniqueVisitors ? Math.round((inscrits.length / uniqueVisitors) * 100) : 0;
+            document.getElementById('stConversion').textContent = conv + ' %';
+            var ends = events.filter(e => e.type === 'session_end' && e.duration_s);
+            if (ends.length) {
+                var avg = Math.round(ends.reduce((a, e) => a + e.duration_s, 0) / ends.length);
+                var m = Math.floor(avg / 60), s = avg % 60;
+                document.getElementById('stDuree').textContent = m + 'm' + (s < 10 ? '0' : '') + s;
+            }
+
+            // graphique 14 jours
+            var days = [];
+            for (var i = 13; i >= 0; i--) {
+                var d = new Date(now - i * 86400000);
+                d.setHours(0, 0, 0, 0);
+                days.push({ label: d.getDate() + '/' + (d.getMonth() + 1), start: d.getTime(), end: d.getTime() + 86400000, count: 0 });
+            }
+            events.forEach(function (e) {
+                if (e.type !== 'page_view' || !e.at) return;
+                for (var i = 0; i < days.length; i++) {
+                    if (e.at >= days[i].start && e.at < days[i].end) { days[i].count++; break; }
+                }
+            });
+            var max = Math.max.apply(null, days.map(d => d.count));
+            var chart = document.getElementById('chartDays');
+            chart.innerHTML = '';
+            days.forEach(function (d, idx) {
+                var h = max ? Math.max(6, Math.round((d.count / max) * 100)) : 6;
+                var bar = document.createElement('div');
+                bar.className = 'bar' + (idx === days.length - 1 ? ' today' : '');
+                bar.innerHTML = '<div class="fill" style="height:' + h + '%"></div><small>' + d.count + '</small><small>' + d.startLabel_fr_skip + '</small>';
+                chart.appendChild(bar);
+            });
+
+            // chips d'événements
+            var counts = {};
+            events.forEach(function (e) { counts[e.type] = (counts[e.type] || 0) + 1; });
+            var labels = {
+                page_view: 'pages vues', cta_click: 'clics CTA', vip_signup: 'inscriptions',
+                faq_open: 'FAQ ouverte', simulator_recalc: 'simulateur', ui_click: 'clics UI',
+                scroll_25: 'scroll 25%', scroll_50: 'scroll 50%', scroll_75: 'scroll 75%',
+                scroll_100: 'scroll 100%', session_end: 'sessions finies', modal_open: 'modale ouverte'
+            };
+            var order = ['page_view', 'cta_click', 'vip_signup', 'faq_open', 'simulator_recalc', 'scroll_50', 'scroll_100'];
+            var chips = document.getElementById('eventChips');
+            chips.innerHTML = '';
+            order.forEach(function (k) {
+                if (!counts[k]) return;
+                var c = document.createElement('span');
+                c.className = 'ev-chip';
+                c.innerHTML = '<b>' + counts[k] + '</b><small>' + (labels[k] || k) + '</small>';
+                chips.appendChild(c);
+            });
+            if (!Object.keys(counts).length) {
+                chips.innerHTML = '<div class="empty-state" style="padding:10px"><b>Pas encore de traces</b>visitez la landing page pour remplir ce tableau</div>';
+            }
+        }
+
+        // ---------- table inscrits ----------
+        var searchTerm = '';
+        function renderWaitlist() {
+            var rows = document.getElementById('waitlistRows');
+            var filtered = inscrits.filter(function (u) {
+                if (!searchTerm) return true;
+                return (u.fullName + ' ' + u.email + ' ' + u.phone + ' ' + u.passId + ' ' + u.role).toLowerCase().indexOf(searchTerm) !== -1;
+            });
+            rows.innerHTML = '';
+            filtered.forEach(function (u) {
+                var tr = document.createElement('tr');
+                var role = u.role || '—';
+                var roleChip = role === 'VENDEUR' ? '<span class="role-chip v">🛍️ Vendeur</span>'
+                    : role === 'ACHETEUR' ? '<span class="role-chip a">🛒 Acheteur</span>'
+                    : '<span class="role-chip l">✨ Les deux</span>';
+                var date = u.registeredAt ? new Date(u.registeredAt).toLocaleString('fr-FR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }) : '—';
+                tr.innerHTML =
+                    '<td class="strong">' + esc(u.fullName) + '</td>' +
+                    '<td><a href="mailto:' + esc(u.email) + '">' + esc(u.email) + '</a></td>' +
+                    '<td class="dim">' + esc(u.phone || '—') + '</td>' +
+                    '<td>' + roleChip + '</td>' +
+                    '<td><span class="tag new">#' + String(u.passId || '—').padStart(4, '0') + '</span></td>' +
+                    '<td class="dim">' + date + '</td>' +
+                    '<td><button class="mini-btn danger" data-del="' + (u.__id || '') + '">Suppr.</button></td>';
+                rows.appendChild(tr);
+            });
+            document.getElementById('waitlistEmpty').style.display = filtered.length ? 'none' : 'block';
+        }
+
+        document.getElementById('searchInput').addEventListener('input', function (e) {
+            searchTerm = e.target.value.trim().toLowerCase();
+            renderWaitlist();
+        });
+
+        // ---------- fil d'activité ----------
+        var feedTypes = {
+            page_view: 'PAGE VUE', cta_click: 'CTA', vip_signup: 'INSCRIPTION', faq_open: 'FAQ',
+            simulator_recalc: 'SIMULATEUR', scroll_50: 'SCROLL 50', scroll_100: 'SCROLL 100',
+            session_end: 'FIN SESSION', ui_click: 'UI', scroll_25: 'SCROLL 25', scroll_75: 'SCROLL 75'
+        };
+        function renderFeed() {
+            var feed = document.getElementById('liveFeed');
+            var recent = events.slice(0, 60);
+            feed.innerHTML = '';
+            if (!recent.length) {
+                feed.innerHTML = '<div class="empty-state" style="padding:14px"><b>Le magasin est calme</b>les visiteurs de la landing apparaîtront ici en direct.</div>';
+                return;
+            }
+            recent.forEach(function (e) {
+                var row = document.createElement('div');
+                row.className = 'feed-row';
+                var meta = e.type === 'page_view'
+                    ? (e.device || '') + ' · ' + (e.tz || '') + (e.referrerHost ? ' · via ' + e.referrerHost : '')
+                    : (e.label || e.target || e.id || '');
+                row.innerHTML =
+                    '<span class="feed-time">' + fmt(e.at) + '</span>' +
+                    '<span class="feed-type">' + (feedTypes[e.type] || e.type) + '</span>' +
+                    '<span class="feed-meta">' + esc(meta) + '</span>' +
+                    '<span class="feed-ts">' + (e.visitorId ? String(e.visitorId).slice(0, 8) : '') + ' · ' + ((e.duration_s || e.duration_s === 0) ? Math.round(e.duration_s) + 's' : (e.at ? ago(e.at) : '')) + '</span>';
+                feed.appendChild(row);
+            });
+        }
+        function ago(ms) {
+            var s = Math.max(1, Math.round((Date.now() - ms) / 1000));
+            return s < 60 ? 'il y a ' + s + 's' : 'il y a ' + Math.round(s / 60) + 'min';
+        }
+
+        // ---------- export CSV ----------
+        document.getElementById('btnExport').addEventListener('click', function () {
+            var head = 'Nom;Email;WhatsApp;Role;Pass;Date';
+            var body = inscrits.map(function (u) {
+                return [u.fullName, u.email, u.phone, u.role, '#' + String(u.passId || '').padStart(4, '0'), u.registeredAt].map(function (v) {
+                    return '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"';
+                }).join(';');
+            }).join('\n');
+            var blob = new Blob(['\ufeff' + head + '\n' + body], { type: 'text/csv;charset=utf-8' });
+            var a = document.createElement('a');
+            a.href = URL.createObjectURL(blob);
+            a.download = 'catalo_inscrits_' + new Date().toISOString().slice(0, 10) + '.csv';
+            a.click();
+        });
+        document.getElementById('btnRefresh').addEventListener('click', function () { renderWaitlist(); });
+
+        // ---------- suppression (clics délés) ----------
+        document.getElementById('waitlistRows').addEventListener('click', function (e) {
+            var btn = e.target.closest('[data-del]');
+            if (!btn || !btn.dataset.del) return;
+            if (!confirm('Supprimer cette inscription ?')) return;
+            db.collection('waitlist').doc(btn.dataset.del).delete()
+                .then(function () { showToast()); })
+                .catch(function (err) { alert('Suppression impossible : ' + err.message); });
+        });
+
+        // ---------- abonnements Firestore temps réel ----------
+        function start() {
+            db.collection('waitlist').orderBy('registeredAt', 'desc').limit(500).onSnapshot(function (snap) {
+                inscrits = [];
+                snap.forEach(function (d) {
+                    var u = d.data();
+                    u.__id = d.id;
+                    inscrits.push(u);
+                });
+                renderWaitlist();
+                refreshStats();
+                liveBadge.classList.add('on');
+                liveBadge.textContent = '● FIRESTORE CONNECTÉ';
+                fbWarning.style.display = 'none';
+            }, function (err) {
+                liveBadge.textContent = 'ERREUR FIRESTORE';
+                console.error(err);
+                if (inscrits.length === 0) fbWarning.style.display = 'block';
+            });
+
+            db.collection('visits').orderBy('at', 'desc').limit(500).onSnapshot(function (snap) {
+                events = [];
+                snap.forEach(function (d) { events.push(d.to()); });
+                refreshStats();
+                renderFeed();
+            }, function () {});
+        }
+
+        if (db) {
+            start();
+        } else {
+            fbWarning.style.display = 'block';
+            liveBadge.textContent = 'AUCUN SDK FIRESTORE';
+        }
+
+        // refresh périodique des chiffres (utile même sans onSnapshot actif)
+        setInterval(function () { refreshStats(); }, 15000);
+    </script>
+</body>
+</html>

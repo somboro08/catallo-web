@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.aistudio.catalo.app",
+      "sha256_cert_fingerprints": [
+        "48:A8:0C:B4:27:C6:CD:7E:BF:F1:3D:84:84:7B:8F:8A:A6:A9:FE:72:CC:0F:1D:74:A4:08:3A:FF:B2:C9:9F:99"
+      ]
+    }
+  }
+]

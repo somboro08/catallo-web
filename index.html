@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catalo — Vendez sur WhatsApp, en un lien</title>
+    <meta name="description" content="Créez votre boutique mobile en 2 minutes. Vendez sur WhatsApp, Instagram et Facebook avec paiement Mobile Money instantané. Rejoignez la liste d'attente VIP !">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- Barre d'annonce -->
+    <div class="announce">
+        <span class="announce-dot"></span>
+        <span>Lancement imminent — <strong>3 mois offerts</strong> aux 100 premiers inscrits.</span>
+        <span class="announce-spots"><strong id="spotsCount">37</strong> places restantes</span>
+    </div>
+
+    <!-- Navigation -->
+    <header class="nav">
+        <div class="nav-inner">
+            <a href="#" class="brand" aria-label="Catalo — accueil">
+                <span class="brand-mark" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M4 7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/>
+                        <path d="M4 9h16"/>
+                        <path d="M9.5 15.5v2.5a2.5 2.5 0 0 0 5 0v-2.5"/>
+                    </svg>
+                </span>
+                <span class="brand-name">Catalo</span>
+            </a>
+
+            <nav class="menu" aria-label="Navigation principale">
+                <a href="#features">Fonctionnalités</a>
+                <a href="#simulator">Simulateur</a>
+                <a href="#comparison">Pourquoi Catalo</a>
+                <a href="#faq">FAQ</a>
+            </nav>
+
+            <button class="cta-btn" id="openModalNavBtn">
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v5m0 8v5m-9-9h5m8 0h5"/></svg>
+                Rejoindre la liste VIP
+            </button>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero -->
+        <section class="hero">
+            <div class="hero-inner">
+                <div class="hero-copy">
+                    <span class="pill"><span class="pulse-dot"></span> Liste d'attente ouverte · Bénin &amp; Afrique</span>
+
+                    <h1 class="hero-title reveal">
+                        Votre boutique sur WhatsApp.<br>
+                        <span class="hero-accent">En un seul lien.</span>
+                    </h1>
+
+                    <p class="hero-sub reveal">
+                        Transformez vos produits WhatsApp, Instagram et Facebook en une vitrine organisée :
+                        prix affichés, stock automatique, paiement Mobile Money intégré. Le tout prêt
+                        en <strong>2 minutes</strong>.
+                    </p>
+
+                    <div class="hero-actions reveal">
+                        <a class="btn btn-primary cta-btn" id="openModalHeroBtn" href="javascript:void(0)">
+                            Rejoindre la liste d'attente
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+                        </a>
+                        <a class="btn btn-ghost" href="#simulator">
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M8 10h8M8 14h5"/></svg>
+                            Simuler mes revenus
+                        </a>
+                    </div>
+
+                    <div class="hero-proof reveal">
+                        <div class="avatar-stack" aria-hidden="true">
+                            <span class="avatar" style="background:#2563EB">AM</span>
+                            <span class="avatar" style="background:#7C3AED">KS</span>
+                            <span class="avatar" style="background:#059669">JD</span>
+                            <span class="avatar avatar-more">+999</span>
+                        </div>
+                        <p class="proof-copy">
+                            <strong>1 482 personnes</strong> déjà inscrites
+                            <span class="proof-stars">★★★★★ <em>· 4,9/5</em></span>
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Visuel : mockup application -->
+                <div class="hero-visual reveal" style="--d:.1s">
+                    <div class="hero-media">
+                        <span class="media-side soft-glow"></span>
+
+                        <div class="phone">
+                            <div class="phone-status"><span class="ph-dot"></span><span class="ph-speaker"></span></div>
+                            <div class="ph-head">
+                                <span class="ph-store">
+                                    <span class="ph-store-icon">
+                                        <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><path d="M4 9h16"/><path d="M9.5 15.5v2.5a2.5 2.5 0 0 0 5 0v-2.5"/></svg>
+                                    </span>
+                                    Boutique <strong>d'Adama</strong>
+                                </span>
+                                <span class="ph-bell">
+                                    <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0"/></svg>
+                                </span>
+                            </div>
+                            <div class="ph-search">
+                                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+                                <span>Wax, sandales, sacs…</span>
+                            </div>
+                            <div class="ph-banner">Promo de la semaine <strong>−15&nbsp;%</strong> sur les wax</div>
+                            <div class="ph-grid"><div class="ph-card"><img class="ph-img" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHZpZXdCb3g9JzAgMCA2NCA2NCc+PHBhdGggZD0nTTEwIDI2IEw1NCAyNiBMNDggNTggTDE2IDU4IFonIGZpbGw9JyNEOTZDMkYnLz48cGF0aCBkPSdNMTAgMjYgUTEwIDEyIDIyIDEyIFEzMiAxMiAzMiAyNCBRMzIgMTIgNDIgMTIgUTU0IDEyIDU0IDI2IFonIGZpbGw9JyNDODU2MkInLz48L3N2Zz4=" alt="Robe wax" aria-hidden="true"><span class="ph-title">Robe wax</span><span class="ph-price"><b>15 000 F</b><s>18 000 F</s></span><span class="ph-stock ok">En stock</span></div><div class="ph-card"><img class="ph-img" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHZpZXdCb3g9JzAgMCA2NCA2NCc+PHJlY3QgeD0nMTInIHk9JzI2JyB3aWR0aD0nNDAnIGhlaWdodD0nMzAnIHJ4PSc2JyBmaWxsPScjMkY1RTlCJy8+PHBhdGggZD0nTTIyIDI2IFYxOCBRMjIgOCAzNCA4IFE0NiA4IDQ2IDE4IFYyNicgc3Ryb2tlPScjMkY1RTlCJyBzdHJva2Utd2lkdGg9JzUnIGZpbGw9J25vbmUnLz48cmVjdCB4PScyOCcgeT0nMzYnIHdpZHRoPSc5JyBoZWlnaHQ9JzknIHJ4PScyJyBmaWxsPScjRjVFOUM4Jy8+PC9zdmc+" alt="Sac cuir" aria-hidden="true"><span class="ph-title">Sac cuir</span><span class="ph-price"><b>8 500 F</b></span><span class="ph-stock ok">En stock</span></div><div class="ph-card"><img class="ph-img" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHZpZXdCb3g9JzAgMCA2NCA2NCc+PHBhdGggZD0nTTE0IDIwIEwyNiA4IEw0MiA4IEw1NCAyMCBMNDggNTYgTDM2IDUwIEwyOCA1NiBMMTYgMjAgWicgZmlsbD0nI0IyM0EyRScvPjxwYXRoIGQ9J00xNiAyMCBMMjggMTQgTDQwIDIwJyBmaWxsPSdub25lJyBzdHJva2U9JyNGRkZGRkYnIHN0cm9rZS13aWR0aD0nMycvPjwvc3ZnPg==" alt="Ensemble wax" aria-hidden="true"><span class="ph-title">Ensemble wax</span><span class="ph-price"><b>22 000 F</b></span><span class="ph-stock low">2 restants</span></div><div class="ph-card"><img class="ph-img" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHZpZXdCb3g9JzAgMCA2NCA2NCc+PHBhdGggZD0nTTYgNDQgTDMyIDQgTDU4IDQ0IFonIGZpbGw9JyMxNDVBM0QnLz48cmVjdCB4PScyMCcgeT0nNDAnIHdpZHRoPScyNCcgaGVpZ2h0PScxNicgcng9JzQnIGZpbGw9JyNGMEM5NkEnLz48L3N2Zz4=" alt="Promo" aria-hidden="true"><span class="ph-title">Promo</span><span class="ph-price"><s>12 000 F</s></span><span class="ph-stock promo">-25 %</span></div></div><div class="ph-pay">
+                                <span>Paiement sécurisé</span>
+                                <b>MTN · Moov · Wave · Carte</b>
+                            </div>
+                            <div class="ph-nav">
+                                <span class="act">
+                                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+                                    Boutique
+                                </span>
+                                <a class="act" href="javascript:void(0)">
+                                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.7 13.37a2 2 0 0 0 2 1.5h12.8a2 2 0 0 0 2-1.64L23 6H6"/></svg>
+                                    Commandes
+                                </a>
+                                <a class="act" href="javascript:void(0)">
+                                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.7 13.37a2 2 0 0 0 2 1.63h12.8a2 2 0 0 0 2-1.64L23 6H6"/></svg>
+                                    Panier
+                                </a>
+                                <span class="act">
+                                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.09a1.65 1.65 0 0 0 0 1.51A1.65 1.65 0 0 0 9 7"/></svg>
+                                </span>
+                            </div>
+                        </div>
+
+                        <div class="float-card">
+                            <span class="fc-icon fc-green">
+                                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+                            </span>
+                            <span class="fc-copy">
+                                <b>Paiement reçu</b>
+                                <span>+15 000 F · MTN Mobile Money</span>
+                            </span>
+                        </div>
+                        <div class="float-card fc-bottom">
+                            <span class="fc-icon fc-blue">
+                                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                            </span>
+                            <span class="fc-copy">
+                                <b>Lien direct</b>
+                                <span>catalo.app/shop/adama</span>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Statistiques -->
+        <section class="stats">
+            <div class="stats-inner">
+                <div class="stat">
+                    <b>2 min</b>
+                    <span>pour créer sa boutique</span>
+                </div>
+                <div class="stat-div"></div>
+                <div class="stat">
+                    <b>0 FCFA</b>
+                    <span>pour démarrer</span>
+                </div>
+                <div class="stat-div"></div>
+                <div class="stat">
+                    <b>2,4 s</b>
+                    <span>entre commande et paiement</span>
+                </div>
+                <div class="stat-div"></div>
+                <div class="stat">
+                    <b>100 %</b>
+                    <span>compatible WhatsApp &amp; Mobile Money</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Fonctionnalités -->
+        <section class="features section" id="features">
+            <div class="sec-head center">
+                <span class="badge">Fonctionnalités</span>
+                <h2>Tout ce qu'il faut pour vendre plus vite</h2>
+                <p>Une vitrine pensée pour les vendeurs et les acheteurs africains — du catalogue au paiement.</p>
+            </div>
+
+            <div class="feature-grid">
+                <article class="feature-card f-wide reveal">
+                    <div class="fc-body">
+                        <span class="f-icon f-green">
+                            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 8 4v6c0 5-3.5 9-8 10-4.5-1-8-5-8-10V6z"/><path d="M9 12.5 11 14.5 15.2 10"/></svg>
+                        </span>
+                        <span class="f-label">Vitrine WhatsApp</span>
+                        <h3>Fini les questions « c'est combien en inbox ? »</h3>
+                        <p>Un catalogue propre : photos HD, prix, promotions et variantes visibles d'un coup d'œil. Vos clients achètent sans attendre votre réponse.</p>
+                        <ul class="f-bullets">
+                            <li>Galerie multi-images HDC</li>
+                            <li>Prix barrés &amp; badges de promo automatiques</li>
+                            <li>Redirection directe vers votre WhatsApp</li>
+                        </ul>
+                    </div>
+                    <div class="f-media">
+                        <div class="mini-shop">
+                            <div class="ms-top"><span>⚡ WAX EXPO</span><span>3 articles</span></div>
+                            <div class="ms-row">
+                                <div class="ms-art"><i>Robe wax</i><b>12 000 F</b><s>15 000 F</s></div>
+                                <div class="ms-art ms-2"><i>Sac tissé</i><b>8 000 F</b><s>10 000 F</s></div>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="feature-card reveal">
+                    <div class="feature-card-inside">
+                        <span class="f-icon f-blue">
+                            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 9H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-9a2 2 0 0 0-2-2h0"/><path d="M13 5v3h-9V5a2 2 0 0 1 2-2h5a2 2 0 0 1 2 2zM10 17v-5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                        </span>
+                        <span class="f-label">Deep-link</span>
+                        <h3>Un lien universel pour vos réseaux</h3>
+                        <p>Partagez <code>catalo.app/shop/nom</code> en bio, en statut, dans un groupe. Ça ouvre partout, sans installation.</p>
+                        <div class="link-chip" onclick="navigator.clipboard?.writeText('https://catalo.app/shop/nom')">catalo.app/shop/mon-annexe</div>
+                    </div>
+                </article>
+
+                <article class="feature-card reveal">
+                    <div class="feature-card-inside">
+                        <span class="f-icon f-violet">
+                            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>
+                        </span>
+                        <span class="f-label">Paiement</span>
+                        <h3>Encaissement instantané</h3>
+                        <p>MTN, Moov, Wave ou carte via Kkiapay — le client paie depuis le lien, avec suivi de commande de bout en bout.</p>
+                        <div class="pay-chips"><span>MTN</span><span>Moov</span><span>Wave</span><span>Visa · Mastercard</span></div>
+                    </div>
+                </article>
+
+                <article class="feature-card reveal">
+                    <div class="feature-card-inside">
+                        <span class="f-icon f-amber">
+                            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+                        </span>
+                        <span class="f-label">Tableau de bord</span>
+                        <h3>Vos ventes en temps réel</h3>
+                        <p>Chiffre d'affaires, commandes, stocks : passez en mode commerçant et pilotez la boutique depuis votre téléphone.</p>
+                        <div class="mini-stats">
+                            <div class="ms-box"><b>124 500 F</b><span>ventes du mois</span></div>
+                            <div class="ms-box"><b>18</b><span>commandes en cours</span></div>
+                        </div>
+                    </div>
+                    <div class="f-media">
+                        <div class="order-ticket">
+                            <div class="ot-head"><b>Commande #8921</b><span class="ot-paid">Payée ✓</span></div>
+                            <p>Robe wax standard — 15 000 F</p>
+                            <small>Client : Aimé K. · Cotonou</small>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- Simulateur -->
+        <section class="section simulator" id="simulator">
+            <div class="sec-head center">
+                <span class="badge badge-blue">Simulateur</span>
+                <h2>Combien pouvez-vous vendre avec Catalo ?</h2>
+                <p>Estimez l'impact d'une boutique organisée sur votre chiffre d'affaires mensuel.</p>
+            </div>
+
+            <div class="sim-card">
+                <div class="sim-controls">
+                    <div class="sim-label">
+                        <span>Ventes estimées / mois</span>
+                        <b id="salesValue">30</b>
+                    </div>
+                    <input type="range" id="salesRange" min="5" max="200" value="30" step="5">
+
+                    <div class="sim-label">
+                        <span>Prix moyen par article</span>
+                        <b id="priceValue">12 000 F</b>
+                    </div>
+                    <input type="range" id="priceRange" min="2000" max="100000" value="12000" step="1000">
+
+                    <div class="sim-piece" aria-hidden="true">
+                        <span>Hypothèse : chaque vente bouclée en 2 min une.</span>
+                    </div>
+                </div>
+
+                <div class="sim-results">
+                    <div class="sim-result">
+                        <span class="sr-label">Chiffre d'affaires potentiel</span>
+                        <b id="monthlyRevenue">360 000 F / mois</b>
+                    </div>
+                    <div class="sim-result highlighted">
+                        <span class="sr-label">Temps gagné estimé</span>
+                        <b id="timeSaved">15 h / mois</b>
+                        <em>en supprimant les allers-retours « c'est combien ? »</em>
+                    </div>
+                    <a class="btn btn-primary cta-btn full" id="simCtaBtn" href="javascript:void(0)">
+                        Activer ma boutique gratuitement
+                        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Comparatif -->
+        <section class="section comparison" id="comparison">
+            <div class="sec-head center">
+                <span class="badge">Comparatif</span>
+                <h2>Pourquoi Catalo change la donne</h2>
+                <p>La différence entre vendre dans le désordre et vendre avec une vraie vitrine.</p>
+            </div>
+
+            <div class="table-wrap">
+                <table class="cmp-table">
+                    <thead>
+                        <tr>
+                            <th scope="col">Critère</th>
+                            <th scope="col">Vente WhatsApp classique</th>
+                            <th scope="col">Site web sur mesure</th>
+                            <th scope="col" class="cmp-win">Catalo ★</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="crit">Temps de création</td>
+                            <td>— Aucune structure</td>
+                            <td>3 à 7 jours</td>
+                            <td class="cmp"><strong>Moins de 2 minutes</strong></td>
+                        </tr>
+                        <tr>
+                            <td class="crit">Prix &amp; stock affichés</td>
+                            <td><span class="x">✗</span> Inbox &amp; messages perdus</td>
+                            <td><span class="yes">✓</span> Oui</td>
+                            <td class="cmp"><span class="yes">✓</span> Automatique</td>
+                        </tr>
+                        <tr>
+                            <td class="crit">Paiement Mobile Money</td>
+                            <td><span class="x">✗</span> Envoi manuel du numéro</td>
+                            <td><span class="warn">⚠</span> Installation complexe</td>
+                            <td class="cmp"><span class="yes">✓</span> Intégré (Kkiapay)</td>
+                        </tr>
+                        <tr>
+                            <td class="crit">Coût de départ</td>
+                            <td>0 F — mais zéro structure</td>
+                            <td>15 000 – 50 000 F/mois</td>
+                            <td class="cmp"><strong>0 FCFA</strong></td>
+                        </tr>
+                        <tr>
+                            <td class="crit">Expérience client</td>
+                            <td><span class="x">✗</span> Dépend de votre réponse</td>
+                            <td><span class="warn">⚠</span> Lourde sur mobile</td>
+                            <td class="cmp"><span class="yes">✓</span> Fluide web &amp; app</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- FAQ -->
+        <section class="section faq" id="faq">
+            <div class="sec-head center">
+                <span class="badge badge-blue">FAQ</span>
+                <h2>Questions fréquentes</h2>
+                <p>Tout ce qu'on nous demande en boutique — réponse directe.</p>
+            </div>
+
+            <div class="faq-list">
+                <div class="faq-item">
+                    <button class="faq-question">
+                        <span>Quand l'application sera-t-elle disponible ?</span>
+                        <svg class="faq-chevron" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+                    </button>
+                    <div class="faq-answer">
+                        <p>La version Android est en phase finale de test bêta. Les membres de la liste d'attente VIP reçoivent le lien d'accès prioritaire en premier.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question">
+                        <span>L'inscription est-elle vraiment gratuite ?</span>
+                        <svg class="faq-chevron" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Oui, 100 % gratuite. En bonus, les 100 premiers inscrits obtiennent le statut Vendeur VIP : 3 mois sans frais de plateforme à la sortie.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question">
+                        <span>Quels moyens de paiement vos clientes utiliseront ?</span>
+                        <svg class="faq-chevron" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Via l'agrégateur sécurisé Kkiapay : MTN Mobile Money, Moov Money, Orange Money et cartes Visa / Mastercard.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question">
+                        <span>Mes clientes doivent-elles installer l'application ?</span>
+                        <svg class="faq-chevron" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Non. Votre lien <code>catalo.app/shop/mon-annexe</code> ouvre le catalogue directement dans le navigateur — zéro installation, zéro friction.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA final -->
+        <section class="section cta-final">
+            <div class="cta-card">
+                <div class="cta-orbs" aria-hidden="true"></div>
+                <h2>Prêt à ouvrir votre boutique ?</h2>
+                <p>Rejoignez les premiers commerçants de l'Afrique qui vendent sans courant — 3 mois offerts pour les 100 premiers.</p>
+                <a class="btn btn-white cta-btn" id="openModalBottomBtn" href="javascript:void(0)">
+                    M'inscrire sur la liste d'attente VIP
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <span class="brand">
+                    <span class="brand-mark" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><path d="M4 9h16"/><path d="M9.5 15.5v2.5a2.5 2.5 0 0 0 5 0v-2.5"/></svg>
+                    </span>
+                    <span class="brand-name">Catalo</span>
+                </span>
+                <p>La vente sociale réinventée : une boutique qui tient dans un lien, pensée à Cotonou pour toute l'Afrique.</p>
+            </div>
+            <div class="footer-col">
+                <h5>Produit</h5>
+                <a href="#features">Fonctionnalités</a>
+                <a href="#simulator">Simulateur</a>
+                <a href="#comparison">Pourquoi Catalo</a>
+                <a href="#faq">FAQ</a>
+            </div>
+            <div class="footer-col">
+                <h5>Légal &amp; contact</h5>
+                <a href="mailto:contact@catalo.app">contact@catalo.app</a>
+                <a href="https://wa.me/22990000000" target="_blank" rel="noopener">Support WhatsApp</a>
+                <a href="#">Confidentialité</a>
+                <a href="#">Conditions</a>
+            </div>
+        </div>
+        <div class="footer-bottom">© 2026 Catalo — Tous droits réservés.</div>
+    </footer>
+
+    <!-- Modale d'inscription -->
+    <div class="modal-overlay" id="registrationModal">
+        <div class="modal-card">
+            <button class="modal-close" id="closeModalBtn" aria-label="Fermer">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+            </button>
+
+            <div class="modal-head" id="modalFormHeader">
+                <span class="badge badge-green">Accès VIP prioritaire</span>
+                <h3>Rejoignez la liste d'attente</h3>
+                <p>3 mois offerts aux 100 premiers. Remplissez le formulaire — 30 secondes, sans engagement.</p>
+            </div>
+
+            <form id="waitlistForm">
+                <div class="form-row">
+                    <label for="fullName">Nom complet</label>
+                    <input type="text" id="fullName" placeholder="Ex : Aïcha Mensah" required>
+                </div>
+                <div class="form-row">
+                    <label for="emailInput">Adresse e-mail</label>
+                    <input type="email" id="emailInput" placeholder="aicha@gmail.com" required>
+                </div>
+                <div class="form-row">
+                    <label for="phoneInput">Numéro WhatsApp</label>
+                    <input type="tel" id="phoneInput" placeholder="+229 97 00 00 00" required>
+                </div>
+                <div class="form-row">
+                    <label>Vous êtes plutôt…</label>
+                    <div class="role-selector">
+                        <label class="role-option active">
+                            <input type="radio" name="userRole" value="VENDEUR" checked>
+                            <span>🛍️ Vendeur·se</span>
+                        </label>
+                        <label class="role-option">
+                            <input type="radio" name="userRole" value="ACHETEUR">
+                            <span>🛒 Acheteur·se</span>
+                        </label>
+                        <label class="role-option">
+                            <input type="radio" name="userRole" value="LES_DEUX">
+                            <span>✨ Les deux</span>
+                        </label>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary cta-btn full big">
+                    Valider mon inscription VIP
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+                </button>
+                <p class="form-note">En soumettant, vous recevrez un e-mail de confirmation avec votre pass VIP.</p>
+            </form>
+
+            <!-- Ticket VIP -->
+            <div class="modal-success" id="modalSuccessState" style="display:none">
+                <div class="success-badge">
+                    <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+                </div>
+                <h3>Félicitations <span id="registeredName"></span> !</h3>
+                <p>Votre place est réservée sur la liste VIP.</p>
+
+                <div class="vip-card">
+                    <div class="vip-top">
+                        <span class="vip-brand">CATALO · PASS VIP</span>
+                        <span class="vip-number" id="passNumber">#0149</span>
+                    </div>
+                    <div class="vip-body">
+                        <span class="vip-label">Titulaire</span>
+                        <b id="passHolder">Aïcha Mensah</b>
+                        <span class="badge badge-green" id="passRole">Vendeur·se VIP</span>
+                        <div class="vip-offer">3 mois offerts à la sortie ✂</div>
+                    </div>
+                </div>
+
+                <div class="referral">
+                    <p>Invitez vos amis : votre lien de parrainage personnel</p>
+                    <div class="ref-row">
+                        <input type="text" id="refLinkInput" readonly value="https://catalo.app/vip?ref=149">
+                        <button class="btn btn-ghost cta-btn-p" id="copyRefBtn">Copier</button>
+                    </div>
+                </div>
+
+                <button class="btn btn-primary full big" id="finishSuccessBtn">C'est noté</button>
+
+                <button class="btn btn-ghost modal-reset" id="resetVipBtn">
+                    <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 2.6-6.4L3 8"/><path d="M3 3v5h5"/></svg>
+                    Réinitialiser (nouvelle inscription test)
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast -->
+    <div class="toast" id="toastNotif">
+        <svg class="toast-icon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8v5m0 3h.01"/><circle cx="12" cy="12" r="9"/></svg>
+        <span id="toastMessage">Message</span>
+    </div>
+
+    <!-- Firebase & services -->
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+
+    <!-- Analytics léger : visites + interactions → Firestore (dashboard /admin) -->
+    <script src="tracking.js"></script>
+
+    <script src="script.js"></script>
+</body>
+</html>

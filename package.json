@@ -1,0 +1,9 @@
+{
+    "name": "catalo-landing-netlify",
+    "version": "1.0.0",
+    "private": true,
+    "description": "Landing page Catalo — fonctions Netlify (e-mails SMTP)",
+    "dependencies": {
+        "nodemailer": "^6.9.14"
+    }
+}
