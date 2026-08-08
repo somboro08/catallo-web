@@ -320,7 +320,7 @@
                 var h = max ? Math.max(6, Math.round((d.count / max) * 100)) : 6;
                 var bar = document.createElement('div');
                 bar.className = 'bar' + (idx === days.length - 1 ? ' today' : '');
-                bar.innerHTML = '<div class="fill" style="height:' + h + '%"></div><small>' + d.count + '</small><small>' + d.startLabel_fr_skip + '</small>';
+                bar.innerHTML = '<div class="fill" style="height:' + h + '%"></div><small>' + d.count + '</small><small>' + d.label + '</small>';
                 chart.appendChild(bar);
             });
 
@@ -437,7 +437,7 @@
             if (!btn || !btn.dataset.del) return;
             if (!confirm('Supprimer cette inscription ?')) return;
             db.collection('waitlist').doc(btn.dataset.del).delete()
-                .then(function () { showToast()); })
+                .then(function () { alert('Inscription supprimée ✓'); })
                 .catch(function (err) { alert('Suppression impossible : ' + err.message); });
         });
 
@@ -463,7 +463,7 @@
 
             db.collection('visits').orderBy('at', 'desc').limit(500).onSnapshot(function (snap) {
                 events = [];
-                snap.forEach(function (d) { events.push(d.to()); });
+                snap.forEach(function (d) { events.push(d.data()); });
                 refreshStats();
                 renderFeed();
             }, function () {});
