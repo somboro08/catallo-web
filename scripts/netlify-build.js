@@ -7,7 +7,6 @@ const root = path.resolve(__dirname, '..');
 const out = path.join(root, 'public');
 
 const files = ['index.html', 'styles.css', 'script.js', 'tracking.js', 'admin.html'];
-const wellKnownDir = path.join(root, '.well-known');
 
 if (fs.existsSync(out)) fs.rmSync(out, { recursive: true, force: true });
 fs.mkdirSync(out, { recursive: true });
@@ -22,15 +21,8 @@ for (const f of files) {
     }
 }
 
-// Deep links (Android App Links / iOS AASA) : .well-known/ est requis
-// à la racine du domaine → copié tel quel dans public/
-if (fs.existsSync(wellKnownDir)) {
-    const wkOut = path.join(out, '.well-known');
-    fs.mkdirSync(wkOut, { recursive: true });
-    for (const f of fs.readdirSync(wellKnownDir)) {
-        fs.copyFileSync(path.join(wellKnownDir, f), path.join(wkOut, f));
-        console.log('copied: .well-known/' + f);
-    }
-}
+// NOTE DEEPLINKS : la vérification Android App Links (assetlinks.json) a été
+// retirée volontairement — le lien n'ouvre plus l'app automatiquement,
+// il affiche uniquement la page web (aperçu + overlay).
 
 console.log('public/ prete pour Netlify.');
